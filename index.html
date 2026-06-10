@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>더 지니어스 - 논리 추리 게임</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 더 지니어스</h1>
+        <p class="subtitle">논리, 추리, 협상으로 승리하세요!</p>
+        
+        <div id="gameScreen" class="game-screen">
+            <!-- 게임 시작 화면 -->
+            <div id="startScreen" class="screen active">
+                <h2>게임 시작</h2>
+                <p>2명의 플레이어가 참여합니다</p>
+                <div class="player-input">
+                    <input type="text" id="player1Name" placeholder="플레이어 1 이름" value="플레이어 1">
+                    <input type="text" id="player2Name" placeholder="플레이어 2 이름" value="플레이어 2">
+                </div>
+                <button class="btn btn-start" onclick="startGame()">게임 시작</button>
+            </div>
+
+            <!-- 게임 진행 화면 -->
+            <div id="gamePlay" class="screen">
+                <div class="game-info">
+                    <div class="player-status">
+                        <h3 id="currentPlayer"></h3>
+                        <p id="currentScore"></p>
+                    </div>
+                    <div class="round-info">
+                        <p>라운드 <span id="roundNumber">1</span> / 5</p>
+                    </div>
+                </div>
+
+                <!-- 카드 선택 -->
+                <div class="card-section">
+                    <h3>카드를 선택하세요 (숨겨진 숫자 맞추기)</h3>
+                    <div class="cards-grid" id="cardsGrid">
+                        <!-- 카드들이 여기에 생성됩니다 -->
+                    </div>
+                </div>
+
+                <!-- 협상 섹션 -->
+                <div class="negotiation-section">
+                    <h3>💬 협상 메시지</h3>
+                    <div id="chatLog" class="chat-log"></div>
+                    <div class="chat-input">
+                        <input type="text" id="messageInput" placeholder="상대방에게 말하기..." onkeypress="handleChatKey(event)">
+                        <button class="btn btn-small" onclick="sendMessage()">보내기</button>
+                    </div>
+                </div>
+
+                <!-- 라운드 버튼 -->
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="continueRound()">계속</button>
+                </div>
+            </div>
+
+            <!-- 라운드 결과 화면 -->
+            <div id="roundResult" class="screen">
+                <h2>라운드 결과</h2>
+                <div id="resultContent"></div>
+                <button class="btn btn-primary" onclick="nextRound()">다음 라운드</button>
+            </div>
+
+            <!-- 게임 종료 화면 -->
+            <div id="endScreen" class="screen">
+                <h2>🏆 게임 종료!</h2>
+                <div id="finalResult"></div>
+                <button class="btn btn-start" onclick="location.reload()">다시 시작</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
